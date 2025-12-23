@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>App Policy Bridge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>App Policy Bridge</h1>
+      <div class="status-indicator">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Connecting...</span>
+      </div>
+    </header>
+
+    <div id="main-content">
+      <div class="section">
+        <h2>Running Apps</h2>
+        <div id="running-apps-list" class="tag-list">Loading...</div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>Policies</h2>
+          <button id="add-policy-btn" class="btn-sm">+ Add</button>
+        </div>
+        <div id="policies-list">
+          <!-- Policy items injected here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Policy Modal -->
+    <div id="editor-overlay" class="hidden">
+      <div class="editor-modal">
+        <h3>Edit Policy</h3>
+        
+        <div class="form-group">
+          <label>Policy ID</label>
+          <input type="text" id="edit-id" readonly class="readonly">
+        </div>
+
+        <div class="form-group">
+          <label>When ANY of these apps are running:</label>
+          <input type="text" id="edit-apps" placeholder="Obsidian, VS Code...">
+          <small>Comma separated app names</small>
+        </div>
+
+        <div class="form-group">
+          <label>Block these domains:</label>
+          <textarea id="edit-block" rows="3" placeholder="twitter.com, x.com"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Exceptions (Allow):</label>
+          <textarea id="edit-exceptions" rows="2" placeholder="music.youtube.com"></textarea>
+        </div>
+
+        <div class="form-group checkbox">
+          <label>
+            <input type="checkbox" id="edit-enabled"> Enable this policy
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button id="delete-btn" class="btn-danger">Delete</button>
+          <div class="right-actions">
+            <button id="cancel-btn" class="btn-secondary">Cancel</button>
+            <button id="save-btn" class="btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+
