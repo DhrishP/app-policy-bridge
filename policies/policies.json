@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "apps": {
+    "Obsidian": {
+      "aliases": ["Obsidian", "obsidian"]
+    }
+  },
+  "policies": [
+    {
+      "id": "block-social-while-obsidian",
+      "enabled": true,
+      "when": {
+        "anyAppRunning": ["Obsidian"]
+      },
+      "block": {
+        "domains": ["x.com", "twitter.com"],
+        "exceptions": []
+      }
+    }
+  ]
+}
+
+
