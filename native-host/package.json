@@ -1,0 +1,20 @@
+{
+  "name": "app-policy-bridge-native-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/host.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/host.js",
+    "dev": "node --watch dist/host.js",
+    "status": "node dist/cli.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
+
+

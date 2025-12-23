@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# Brave/Chromium native messaging hosts often run with a minimal PATH, so `env node`
+# can fail even when Node is installed. Try common locations, then fall back to PATH.
+NODE_CANDIDATES=(
+  "/opt/homebrew/bin/node"
+  "/usr/local/bin/node"
+  "/usr/bin/node"
+)
+
+NODE_BIN=""
+for c in "${NODE_CANDIDATES[@]}"; do
+  if [[ -x "$c" ]]; then
+    NODE_BIN="$c"
+    break
+  fi
+done
+
+if [[ "$NODE_BIN" == "" ]]; then
+  NODE_BIN="$(command -v node || true)"
+fi
+
+if [[ "$NODE_BIN" == "" ]]; then
+  echo "ERROR: node executable not found. Install Node or update app-policy-bridge/native-host/bin/host" 1>&2
+  exit 127
+fi
+
+exec "$NODE_BIN" "$ROOT_DIR/dist/host.js"
+
+
